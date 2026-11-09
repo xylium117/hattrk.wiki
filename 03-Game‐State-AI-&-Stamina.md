@@ -1,6 +1,6 @@
-## 7. Dynamic Game-State AI & Mentalities (`gamestate.py`)
+# 7. Dynamic Game-State AI & Mentalities (`gamestate.py`)
 
-### 7.1 Tactical Urgency Matrix
+## 7.1 Tactical Urgency Matrix
 
 The `GameStateManager` evaluates team urgency at **5-minute intervals** and immediately following any goal, red card, or substitution:
 
@@ -47,7 +47,7 @@ xychart-beta
     line "0-3 Behind" [1.0, 1.30, 1.60, 1.90, 2.20, 2.50, 2.50]
 ```
 
-### 7.2 Five Dynamic Mentalities
+## 7.2 Five Dynamic Mentalities
 
 ```python
 class GameState(Enum):
@@ -82,9 +82,9 @@ stateDiagram-v2
     end note
 ```
 
-### 7.3 Mentality Effects on Engine Parameters
+## 7.3 Mentality Effects on Engine Parameters
 
-### 7.3 Mentality Effects on Engine Parameters
+## 7.3 Mentality Effects on Engine Parameters
 
 ```mermaid
 xychart-beta
@@ -118,7 +118,7 @@ xychart-beta
     line "Line Height" [-15, -5, 0, 5, 15]
 ```
 
-### 7.4 In-Match Emergency Shape Adjustments
+## 7.4 In-Match Emergency Shape Adjustments
 
 | Scenario | Adjustment | Code Location |
 |----------|------------|---------------|
@@ -128,9 +128,9 @@ xychart-beta
 
 ---
 
-## 8. Biomechanical Stamina & Fatigue Physics (`possession.py`)
+# 8. Biomechanical Stamina & Fatigue Physics (`possession.py`)
 
-### 8.1 Non-Linear Aerobic and Anaerobic Decay
+## 8.1 Non-Linear Aerobic and Anaerobic Decay
 
 Stamina decay per minute $m$ modeled as function of player's stamina attribute, tactical pressing intensity, and positional workload:
 
@@ -169,7 +169,7 @@ def _decay_fitness(self, minute: int):
         player.fitness = max(0.0, player.fitness - decay)
 ```
 
-### 8.2 Tactical Pressing & Positional Demand Multipliers
+## 8.2 Tactical Pressing & Positional Demand Multipliers
 
 | Tactical Philosophy | $M_{\text{tactics}}$ | Description |
 |---------------------|----------------------|-------------|
@@ -197,7 +197,7 @@ xychart-beta
     bar "Multiplier" [0.66, 1.0, 1.56, 1.625, 1.0, 0.15]
 ```
 
-### 8.3 Stamina Decay Curves (90 Minutes)
+## 8.3 Stamina Decay Curves (90 Minutes)
 
 ```mermaid
 xychart-beta
@@ -210,7 +210,7 @@ xychart-beta
     line "Hail Mary / Wingback (1.65×)" [100, 90, 80, 69, 58, 47, 36]
 ```
 
-### 8.4 Effective Attribute Degradation (< 65% Stamina Threshold)
+## 8.4 Effective Attribute Degradation (< 65% Stamina Threshold)
 
 When physical fitness drops below 65%, cognitive and physical attributes degrade exponentially:
 
@@ -238,7 +238,7 @@ xychart-beta
 - Exhausted defenders beaten for pace: **+45% tactical fouls** (cynical foul surge)
 - **Second-half card distribution**: 62% of cards occur post-55th minute (matches real football)
 
-### 8.5 Recovery Dynamics
+## 8.5 Recovery Dynamics
 
 - **Half-time**: All players recover 8–12% stamina (scaled by `stamina` attribute)
 - **Substitutions**: Fresh players enter at 100% fitness
@@ -252,7 +252,7 @@ xychart-beta
     line "Recovery" [12, 10, 8, 6]
 ```
 
-### 8.6 Extra Time & Penalty Shootout Stamina Effects
+## 8.6 Extra Time & Penalty Shootout Stamina Effects
 
 **Additional Decay (Minutes 91-120):**
 ```python
