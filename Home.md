@@ -6,15 +6,15 @@
 
 | Page | Title | Description |
 |------|-------|-------------|
-| **1** | [Abstract & Architecture](page1_abstract_architecture.md) | System overview, data flow, module responsibilities, design principles |
-| **2** | [Spatial Grid & Possession Engine](page2_spatial_possession.md) | 18-zone pitch discretization, 4-phase state machine, xG calibration |
-| **3** | [Game-State AI & Match Engine](page3_gamestate_engine.md) | Dynamic urgency, 5 mentalities, coach AI, match orchestration |
-| **4** | [Elo, Tactics & Team Setup](page4_elo_tactics_setup.md) | Bradley-Terry Elo, formations, manager profiles, XI selection |
-| **5** | [Manager Elo & Tactical Adjustments](page5_manager_elo.md) | Form parsing, tactical friction, Bradley-Terry, goal diff anchor |
-| **6** | [Monte Carlo Predictor & Derivative Markets](page6_predictor_derivatives.md) | Headless ensemble, exact scores, Asian Handicap, DNB, DC, xP, RPS |
-| **7** | [League & Season Simulation](page7_league_season.md) | Domestic leagues, continental cups (UCL/UEL), dynasty mode |
-| **8** | [Data Assets, Testing & Performance](page8_data_testing_perf.md) | Player database, test suite, deterministic seeds, profiling, scaling |
-| **9** | [CLI, API, Configuration & Roadmap](page9_cli_api_config.md) | main.py, predictor.py, Python API, settings.txt, custom teams |
+| **1** | [Architecture Overview](https://github.com/xylium117/hattrk/wiki/01-Architecture-Overview) | System overview, data flow, module responsibilities, design principles |
+| **2** | [Spatial Grid & Possession](https://github.com/xylium117/hattrk/wiki/02-Spatial-Grid-&-Possession) | 18-zone pitch discretization, 4-phase state machine, xG calibration |
+| **3** | [Game‐State AI & Stamina](https://github.com/xylium117/hattrk/wiki/03-Game%E2%80%90State-AI-&-Stamina) | Dynamic urgency, 5 mentalities, coach AI, match orchestration |
+| **4** | [Calibration & Matchday](https://github.com/xylium117/hattrk/wiki/04-Calibration-&-Matchday) | Bradley-Terry Elo, formations, manager profiles, XI selection |
+| **5** | [Managers, Tactics & Elo](https://github.com/xylium117/hattrk/wiki/05-Managers,-Tactics-&-Elo) | Form parsing, tactical friction, Bradley-Terry, goal diff anchor |
+| **6** | [Monte Carlo Predictor](https://github.com/xylium117/hattrk/wiki/06-Monte-Carlo-Predictor) | Headless ensemble, exact scores, Asian Handicap, DNB, DC, xP, RPS |
+| **7** | [League & Season Simulation](https://github.com/xylium117/hattrk/wiki/07-League-&-Season-Simulation) | Domestic leagues, continental cups (UCL/UEL), dynasty mode |
+| **8** | [Data Assets, Testing & Performance](https://github.com/xylium117/hattrk/wiki/08-Data-Assets,-Testing-&-Performance) | Player database, test suite, deterministic seeds, profiling, scaling |
+| **9** | [CLI, API, & Configuration](https://github.com/xylium117/hattrk/wiki/09-CLI,-API-&-Configuration) | main.py, predictor.py, Python API, settings.txt, custom teams |
 
 ---
 
