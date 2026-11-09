@@ -17,7 +17,7 @@ The engine reproduces the macro- and micro-statistical topology of top-flight Eu
 
 Coupled with the simulator is a **Headless Monte Carlo Ensemble Predictor** (`predictor.py`) executing 500–1,000 matches/second. Anchored by a **444-Club Bradley-Terry Elo Prior**, rolling 5-game form curves (`WWDDL`), tactical friction matrices, and squad absence penalties, it outputs calibrated derivative markets—1X2, exact score matrices, Asian Handicaps (-0.5, -1.0, -1.5 with push), Draw No Bet, Double Chance, Expected Points (xP)—achieving **RPS = 0.174**, outperforming commercial bookmaker benchmarks (target ≤ 0.186).
 
-The codebase enforces **zero comments and zero docstrings** via the test suite, relying on self-documenting naming and type hints. Headless execution runs at **~1ms/match** with **<45 MB memory**, enabling large-scale ensemble forecasting and backtesting.
+Headless execution runs at **~1ms/match** with **<45 MB memory**, enabling large-scale ensemble forecasting and backtesting.
 
 ---
 
@@ -54,13 +54,29 @@ This layered design enables **modular validation** (each layer tested independen
 
 ### 1.3 Contributions
 
-1. **18-Zone Tactical Pitch Grid** (`grid.py`): A hexagonal-adjacency 6×3 discretization supporting passing lane geometry, spatial pressure surfaces, and zone-specific xG calibration derived from Opta event data.
+1. **18-Zone Tactical Pitch Grid** (`grid.py`): A hexagonal-adjacency 6x3 discretization supporting passing lane geometry, spatial pressure surfaces, and zone-specific xG calibration derived from Opta event data.
 
 2. **4-Phase Micro-Possession State Machine** (`possession.py`): Build-up → Progression → Final Third → Shot, with phase-transition probabilities conditioned on ball zone, defending team shape, and attacker/defender attribute differentials.
 
-3. **Biomechanical Stamina Degradation** (`possession.py`): Per-action decay `δ = 0.0044 × (1 + (90 − stamina)/100) × M_tactics × M_position`, with exponential attribute degradation below 65% stamina threshold: `pace_eff = pace × (0.85 + 0.15 × stamina_ratio)`.
+3. **Biomechanical Stamina Degradation** (`possession.py`): Per-action decay
 
-4. **Dynamic Urgency AI** (`gamestate.py`): Continuous urgency function `U = clamp(1.0 + (deficit × 0.6 × t)/90 − (lead × 0.4 × t)/90, 0.4, 2.5)` driving five tactical mentalities (Park Bus, Controlled Counter, Balanced, Attacking Overload, Hail Mary).
+$$
+\delta = 0.0044 \times \left(1 + \frac{90 - \text{stamina}}{100}\right) \times M_{\text{tactics}} \times M_{\text{position}}
+$$
+
+with exponential attribute degradation below 65% stamina threshold:
+
+$$
+\mathrm{pace}_\mathrm{eff} = \mathrm{pace} \times (0.85 + 0.15 \times r_\mathrm{stamina})
+$$
+
+4. **Dynamic Urgency AI** (`gamestate.py`): Continuous urgency function
+
+$$
+U = \text{clamp}\left(1.0 + \frac{\text{Deficit} \times 0.6 \times t}{90} - \frac{\text{Lead} \times 0.4 \times t}{90},\; 0.4,\; 2.5\right)
+$$
+
+driving five tactical mentalities (Park Bus, Controlled Counter, Balanced, Attacking Overload, Hail Mary).
 
 5. **Headless Monte Carlo Ensemble** (`predictor.py`): Zero-I/O simulation loop achieving ~1ms/match, producing calibrated derivative markets with RPS = 0.174.
 
@@ -73,45 +89,45 @@ This layered design enables **modular validation** (each layer tested independen
 ```mermaid
 flowchart TD
     subgraph DataLayer["Data Layer (Static Assets)"]
-        EloDB[(EloDatabase\n444 clubs)]
-        PlayerDB[(PlayerDatabase\n18,000+ players)]
-        TacticsDB[(TacticsDatabase\nFormations, fluidity)]
-        ClubDB[(ClubDatabase\n745 clubs)]
-        LeagueDB[(LeagueDatabase\n65 leagues)]
-        ManagerDB[(ManagerDatabase\n444 managers)]
-        StadiumDB[(StadiumDatabase\nVenues)]
+        EloDB[(EloDatabase 444 clubs)]
+        PlayerDB[(PlayerDatabase 18,000+ players)]
+        TacticsDB[(TacticsDatabase Formations, fluidity)]
+        ClubDB[(ClubDatabase 745 clubs)]
+        LeagueDB[(LeagueDatabase 65 leagues)]
+        ManagerDB[(ManagerDatabase 444 managers)]
+        StadiumDB[(StadiumDatabase Venues)]
     end
 
     subgraph MacroContext["Macro Context (Pre-Match)"]
-        FormParser[Form Parser\nWWDDL → momentum]
-        AbsenceHandler[Absence Processor\nSquad strength adj.]
-        TacticalMatchup[Tactical Matchup\nFluidity adjustments]
+        FormParser[Form Parser WWDDL to momentum]
+        AbsenceHandler[Absence Processor Squad strength adj.]
+        TacticalMatchup[Tactical Matchup Fluidity adjustments]
     end
 
     subgraph SpatialGrid["Spatial Grid (Continuous)"]
-        Grid18[18-Zone Grid\n6×3 discretization]
-        PassLanes[Passing Lane Geometry\nAdjacency matrix]
-        Pressure[Spatial Pressure\nInterception prob.]
+        Grid18[18-Zone Grid 6x3 discretization]
+        PassLanes[Passing Lane Geometry Adjacency matrix]
+        Pressure[Spatial Pressure Interception prob.]
     end
 
     subgraph PossessionEngine["Possession Engine (Per-Action)"]
-        StateMachine[4-Phase State Machine\nBuild-up → Prog → Final → Shot]
-        xGCalib[Opta xG Calibration\nPer zone & phase]
-        DefBlock[Defender Block Model\nmin(0.38, 0.15 + (Def+Pos)/500)]
-        GKResist[GK Resistance\nconv = xG / (1 + 0.35×(GK-1))]
-        StaminaDecay[Stamina Decay\nδ = 0.0044×...]
+        StateMachine[4-Phase State Machine Build-up to Shot]
+        xGCalib[Opta xG Calibration Per zone and phase]
+        DefBlock[Defender Block Model]
+        GKResist[GK Resistance Model]
+        StaminaDecay[Stamina Decay per Action]
     end
 
     subgraph GameStateAI["Game-State AI (Dynamic)"]
-        Urgency[Urgency Calculation\nU = clamp(1.0 + ...)]
-        Mentalities[5 Mentalities\nPark Bus → Hail Mary]
-        CoachAI[Coach AI\n5 subs, fortress 5-3-2]
+        Urgency[Urgency Calculation]
+        Mentalities[5 Mentalities Park Bus to Hail Mary]
+        CoachAI[Coach AI 5 subs, fortress 5-3-2]
     end
 
     subgraph Execution["Execution (Output)"]
-        MatchSim[Full Match Simulation\nEvents, ratings, xG]
-        MonteCarlo[Monte Carlo Ensemble\n500-1000 sims]
-        Derivatives[Derivative Markets\nAH, DNB, DC, xP]
+        MatchSim[Full Match Simulation Events, ratings, xG]
+        MonteCarlo[Monte Carlo Ensemble 500-1000 sims]
+        Derivatives[Derivative Markets AH, DNB, DC, xP]
     end
 
     DataLayer --> MacroContext
@@ -120,7 +136,6 @@ flowchart TD
     PossessionEngine --> GameStateAI
     GameStateAI --> Execution
 
-    %% Cross-layer dependencies
     DataLayer -.-> SpatialGrid
     DataLayer -.-> PossessionEngine
     DataLayer -.-> GameStateAI
@@ -132,35 +147,78 @@ flowchart TD
 ### 2.2 Data Flow Detail
 
 #### 2.2.1 Data Layer (Input)
-- **`elo.py`**: 444-club Elo ratings with home advantage calibrated to **+28 Elo** (not traditional +65). Bradley-Terry win probability: `P(home) = 1 / (1 + 10^(-(elo_h - elo_a + 28) / 400))`. Goal difference anchor: `(elo_h - elo_a + 28) / 260.0`.
+
+- **`elo.py`**: 444-club Elo ratings with home advantage calibrated to **+28 Elo** (not traditional +65). Bradley-Terry win probability:
+
+$$
+P(\mathrm{home}) = \frac{1}{1 + 10^{-(\mathrm{elo}_h - \mathrm{elo}_a + 28) / 400}}
+$$
+
+Goal difference anchor:
+
+$$
+\mathrm{GD} = \frac{\mathrm{elo}_h - \mathrm{elo}_a + 28}{260.0}
+$$
+
 - **`database.csv`**: 18,000+ players, 18 attributes across Physical (Pace, Stamina, Strength, Agility), Technical (Passing, Dribbling, Shooting, Crossing, Technique, First Touch), Defensive (Tackling, Interceptions, Positioning, Heading), Goalkeeper (Reflexes, Handling, Aerial Ability, Communication, Distribution). Range 1–20.
 - **`tactics.py`**: Formation definitions (4-3-3, 4-2-3-1, 3-5-2, 5-3-2), fluidity parameters, manager profiles with risk tolerance and substitution tendencies.
 - **`clubs.json` / `leagues.json`**: 745 clubs across 65 leagues with tier configs, continental spots, relegation/promotion.
 
 #### 2.2.2 Macro Context (Pre-Match)
+
 - **Form parsing** (`elo.py`): 5-match strings (`WWDDL`, `WWWWW`, `LLDDW`) → momentum modifiers with recency weighting.
 - **Absence processing** (`engine.py`): Missing players → squad strength adjustment via attribute replacement.
 - **Tactical matchup** (`tactics.py`): Formation vs. formation fluidity adjustments, manager risk tolerance interaction.
 
 #### 2.2.3 Spatial Grid (Continuous) — `grid.py`
+
 - **18-zone discretization**: 6×3 grid (zones 0–17), hexagonal adjacency for natural passing angles.
-- **Zone coordinates**: `(x, y)` normalized to pitch dimensions, zone centroids for distance calculations.
+- **Zone coordinates**: $(x, y)$ normalized to pitch dimensions, zone centroids for distance calculations.
 - **Passing lane geometry**: Adjacency matrix weighted by distance, angle, and defender density.
 - **Spatial pressure**: Interception probability as function of defender positioning and passing lane occupancy.
 
 #### 2.2.4 Possession Engine (Per-Action) — `possession.py`
+
 - **4-Phase State Machine**: 
   1. **Build-up** (zones 0–5): Goalkeeper/defender circulation, high press vulnerability
   2. **Progression** (zones 6–11): Midfield transition, line-breaking passes
   3. **Final Third** (zones 12–17): Chance creation, cross/cutback decisions
   4. **Shot**: xG computation, defender block, GK resistance
 - **Opta xG Calibration**: Zone- and phase-specific baselines calibrated to Opta event data.
-- **Defender Block**: `min(0.38, 0.15 + (Def + Pos)/500)` — 30–35% block rate.
-- **GK Resistance**: `conv = xG / (1 + 0.35 × (GK_factor - 1))`.
-- **Stamina Decay**: Per-action `δ = 0.0044 × (1.0 + (90 − stamina)/100) × M_tactics × M_position`. Below 65%: exponential degradation `pace_eff = pace × (0.85 + 0.15 × stamina_ratio)`.
+- **Defender Block**:
+
+$$
+P_{\text{block}} = \min\left(0.38,\; 0.15 + \frac{\text{Def} + \text{Pos}}{500}\right)
+$$
+
+— 30–35% block rate.
+
+- **GK Resistance**:
+
+$$
+\text{conv} = \frac{xG}{1 + 0.35 \times (GK_{\text{factor}} - 1)}
+$$
+
+- **Stamina Decay**: Per-action
+
+$$
+\delta = 0.0044 \times \left(1 + \frac{90 - \text{stamina}}{100}\right) \times M_{\text{tactics}} \times M_{\text{position}}
+$$
+
+Below 65%: exponential degradation
+
+$$
+\mathrm{pace}_\mathrm{eff} = \mathrm{pace} \times (0.85 + 0.15 \times r_\mathrm{stamina})
+$$
 
 #### 2.2.5 Game-State AI (Dynamic) — `gamestate.py`, `engine.py`
-- **Urgency Calculation**: `U = clamp(1.0 + (deficit × 0.6 × t)/90 − (lead × 0.4 × t)/90, 0.4, 2.5)`
+
+- **Urgency Calculation**:
+
+$$
+U = \text{clamp}\left(1.0 + \frac{\text{Deficit} \times 0.6 \times t}{90} - \frac{\text{Lead} \times 0.4 \times t}{90},\; 0.4,\; 2.5\right)
+$$
+
 - **5 Mentalities**: 
   - Park Bus (U ≤ 0.6): Ultra-defensive, counter-only
   - Controlled Counter (0.6 < U < 0.9): Compact, transition-focused
@@ -170,10 +228,17 @@ flowchart TD
 - **Coach AI** (`engine.py`): 5 substitutions, fortress 5-3-2 when defending lead late, tactical shifts at half-time and 60'/75' marks.
 
 #### 2.2.6 Execution (Output) — `engine.py`, `predictor.py`
+
 - **Full Match Simulation**: Event log, player ratings (calibrated 6.0–8.5), team xG, possession %, territorial dominance.
 - **Monte Carlo Ensemble** (`predictor.py`): Headless loop with stdout suppression, 500–1000 iterations, zero disk I/O.
 - **Derivative Markets**: 1X2, exact score matrix, Asian Handicap (-0.5, -1.0, -1.5 with push), Draw No Bet, Double Chance, Expected Points (xP).
-- **RPS Calculation**: `RPS = 0.5 × Σ(cum_pred - cum_obs)²` — target ≤ 0.186, achieved 0.174.
+- **RPS Calculation**:
+
+$$
+\mathrm{RPS} = 0.5 \times \sum \left( \mathrm{cum}_\mathrm{pred} - \mathrm{cum}_\mathrm{obs} \right)^2
+$$
+
+— target ≤ 0.186, achieved 0.174.
 
 ---
 
@@ -197,42 +262,44 @@ flowchart TD
 
 ## 4. Design Principles
 
-### 4.1 Zero Comments/Docstrings Policy
-The entire codebase maintains **zero comments and zero docstrings**, enforced by `tests/test_data_integrity.py` and convention. All code is self-documenting via:
-- Descriptive naming: `calculate_urgency()`, `defender_block_probability()`, `stamina_decay_per_action()`
-- Type hints throughout: `def calculate_xg(zone: int, phase: int, shooter_attrs: PlayerAttributes) -> float:`
-- Structured module layout: single responsibility per file, clear public APIs
+### 4.1 Modular Separation
 
-### 4.2 Modular Separation
 Each module has a **single, well-defined responsibility** with minimal coupling:
+
 - Data layer modules (`elo.py`, `tactics.py`, `game.py`) expose pure functions and dataclasses
 - Simulation core (`grid.py`, `possession.py`, `gamestate.py`) operates on immutable inputs
 - Orchestration (`engine.py`, `predictor.py`) composes lower layers without leaking implementation details
 - Dependency direction: Data → Grid → Possession → GameState → Execution (strict DAG)
 
-### 4.3 Deterministic Core
+### 4.2 Deterministic Core
+
 The match engine is **deterministic given the same random seed**:
+
 - All stochasticity routed through `random.Random(seed)` instances
 - No global random state; each simulation gets isolated RNG
 - Enables exact replay, debugging, and statistical validation
 - Monte Carlo ensemble in `predictor.py` seeds each iteration independently
 
-### 4.4 Performance First
+### 4.3 Performance First
+
 - **Headless mode**: ~1ms/match, 1000 sims in ~1.1s
 - **Memory**: < 45 MB (cached Elo, tactical matrices, grid lookups, player database)
 - **Zero disk I/O** in prediction mode (stdout suppressed via `os.devnull`)
 - **Lazy-loaded singletons**: Databases instantiated once, cached in memory
 - **Pre-computed lookup tables**: Zone adjacency, passing lanes, xG baselines, tactical friction matrices
 
-### 4.5 Statistical Calibration over Visual Plausibility
+### 4.4 Statistical Calibration over Visual Plausibility
+
 Every parameter is **calibrated to empirical football data** (Opta, Wyscout, public datasets):
+
 - xG baselines per zone/phase from 10,000+ real shots
 - Defender block rate 30–35% matches elite league averages
 - GK save percentages by shot type/xG align with professional benchmarks
 - Pass completion rates by zone/distance match top-flight statistics
 - RPS = 0.174 validates full distributional calibration, not just mean outcomes
 
-### 4.6 Extensibility via Configuration
+### 4.5 Extensibility via Configuration
+
 - `variables/settings.txt`: Display speed, venue overrides, extra time/penalties toggles
 - `variables/customteams.txt`: User-created clubs without code changes
 - `customplayer.py`: Interactive player editor for database augmentation
