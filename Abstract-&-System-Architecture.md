@@ -1,5 +1,3 @@
-## Hattrk: A Spatial Football Match Simulation Engine and Probabilistic Prediction Suite
-
 ---
 
 **Author**  
@@ -259,5 +257,3 @@ Every parameter is **calibrated to empirical football data** (Opta, Wyscout, pub
 6. Power, P., Ruiz, H., Wei, X., & Lucey, P. (2017). Not All Passes Are Created Equal: Objectively Measuring the Risk and Reward of Passes in Soccer. *MIT Sloan Sports Analytics Conference*.
 
 ---
-
-*Continue to [Page 2: 18-Zone Tactical Pitch Grid & Phase-Based Micro-Possession State Machine](page2_spatial_possession.md)*
