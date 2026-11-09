@@ -432,5 +432,3 @@ xychart-beta
 The shot probability by phase and mentality graph shows the dramatic tactical shift: Hail Mary teams shoot from Final Third 75% of the time vs. 15% for Park Bus, while Balanced teams sit at 35%.
 
 ---
-
-*Continue to [Page 3: Game-State AI & Biomechanical Stamina Physics](page3_gamestate_stamina.md)*
