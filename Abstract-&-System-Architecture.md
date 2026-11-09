@@ -1,5 +1,3 @@
-# Abstract & System Architecture
-
 ## Hattrk: A Spatial Football Match Simulation Engine and Probabilistic Prediction Suite
 
 ---
