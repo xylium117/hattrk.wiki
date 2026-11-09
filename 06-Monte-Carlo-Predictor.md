@@ -288,6 +288,3 @@ xychart-beta
 ```
 
 ---
-
-*Continue to [Page 7: League & Season Simulation Systems](page7_league_season.md)*
-
