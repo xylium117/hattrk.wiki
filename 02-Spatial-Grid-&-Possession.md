@@ -1,5 +1,3 @@
-# 18-Zone Tactical Pitch Grid & Phase-Based Micro-Possession State Machine
-
 ## 5. 18-Zone Tactical Pitch Grid (`grid.py`)
 
 ### 5.1 Tactical Coordinate System
