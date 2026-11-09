@@ -1,6 +1,8 @@
-## 5. 18-Zone Tactical Pitch Grid (`grid.py`)
+# 18-Zone Tactical Pitch Grid & Phase-Based Micro-Possession State Machine
 
-### 5.1 Tactical Coordinate System
+# 5. 18-Zone Tactical Pitch Grid (`grid.py`)
+
+## 5.1 Tactical Coordinate System
 
 The standard 105m × 68m pitch is discretized into **18 distinct tactical zones** arranged as a 6×3 grid. This discretization balances spatial granularity with computational efficiency, enabling real-time geometric queries while preserving the topological structure of football tactics.
 
@@ -52,7 +54,7 @@ flowchart LR
 
 Each zone has a pre-computed centroid coordinate in normalized pitch space (0–105, 0–68), enabling O(1) distance and angle calculations during possession simulation.
 
-### 5.2 Positional Anchors and Dynamic Roaming
+## 5.2 Positional Anchors and Dynamic Roaming
 
 Each tactical role possesses an anchor zone that shifts by possession phase. Anchors define the "home" position a player gravitates toward when not actively involved in the current action.
 
@@ -92,7 +94,7 @@ stateDiagram-v2
 
 This anchor-and-roam system produces realistic positional fluidity: a high-work-rate box-to-box midfielder (CM/B2B) will frequently appear in Z14/Z17 during attacking phases while still fulfilling defensive duties in Z9/Z10, whereas a low-work-rate deep-lying playmaker (CDM) stays disciplined in Z9/Z10 throughout.
 
-### 5.3 Passing Lane Geometry and Interception Cones
+## 5.3 Passing Lane Geometry and Interception Cones
 
 When a pass is attempted from zone $Z_s$ to $Z_t$, the engine computes the linear ray path via Bresenham-style spatial traversal (`PitchGrid.get_zones_in_path()`):
 
@@ -129,7 +131,7 @@ flowchart TD
     I --> K[Update ball zone Phase transition check]
 ```
 
-### 5.4 Zone Distance Metrics and Pitch Control
+## 5.4 Zone Distance Metrics and Pitch Control
 
 Zone distances use Euclidean distance between pre-computed centroids:
 
@@ -160,9 +162,9 @@ xychart-beta
 
 ---
 
-## 6. Phase-Based Micro-Possession State Machine (`possession.py`)
+# 6. Phase-Based Micro-Possession State Machine (`possession.py`)
 
-### 6.1 4-Phase Micro-State Machine
+## 6.1 4-Phase Micro-State Machine
 
 The `PossessionEngine` implements a discrete state machine with four phases, each corresponding to a distinct tactical region of the pitch and set of decision-making priorities:
 
@@ -217,7 +219,7 @@ stateDiagram-v2
 
 The state machine is Markovian at the phase level — transition probabilities depend only on current phase, ball zone, and urgency. However, within-phase micro-decisions (pass vs. dribble vs. shoot) are fully attribute-dependent and spatially explicit.
 
-### 6.2 Micro-Ticks and Ball Circulation
+## 6.2 Micro-Ticks and Ball Circulation
 
 Each match minute processes **2–4 micro-possession decisions** (`CHANCE_PER_MIN` configurable, default 3). Across 90 minutes this yields **750–950 completed passes/match** at **80–88% completion rate**, reproducing UEFA Champions League and Premier League statistical profiles.
 
@@ -240,7 +242,7 @@ def simulate_possession_turn(self, possessor: Team, phase: PossessionPhase) -> P
 
 Each action consumes stamina based on the player's role and tactical intensity (see Stamina Decay section).
 
-### 6.3 Transition States and Counter-Pressing
+## 6.3 Transition States and Counter-Pressing
 
 When turnover occurs in attacking/middle third (Z12–Z18), the losing team initiates a **5-second counter-pressing window** (`gegenpress`). This models the modern tactical concept of immediate ball recovery after loss of possession.
 
@@ -270,7 +272,7 @@ flowchart TD
 - Counter-pressing is most dangerous in Z15/Z16 (central final third) where recovery leads directly to shots
 - Teams with low-composure ball carriers (young players, tired legs) are vulnerable to counter-press
 
-### 6.4 Pass Completion Probability Model
+## 6.4 Pass Completion Probability Model
 
 The probability that a pass from zone $Z_s$ to $Z_t$ completes successfully depends on passer attributes, defender interference along the path, and geometric difficulty:
 
@@ -292,7 +294,7 @@ $$P(\mathrm{Complete}) = \frac{\mathrm{Passing}_p + \mathrm{Vision}_p}{\mathrm{P
 
 This model reproduces the empirical observation that elite teams complete 85–90% of passes overall, but completion rates drop sharply for progressive passes into the final third under pressure.
 
-### 6.5 Spatial Pressure Index
+## 6.5 Spatial Pressure Index
 
 For any zone $Z$ at time $t$, the spatial pressure index quantifies the local balance of attacking vs. defending influence:
 
@@ -361,7 +363,7 @@ flowchart TD
     K -- No --> M --> O
 ```
 
-### 6.6 Zone Control Probability
+## 6.6 Zone Control Probability
 
 Zone control is the sigmoid transformation of pressure, yielding a probability in [0, 1]:
 
@@ -381,11 +383,11 @@ xychart-beta
 
 ---
 
-## 7. Phase Transition Probability Matrices
+# 7. Phase Transition Probability Matrices
 
 Transition probabilities between possession phases are governed by matrices that vary with urgency/mentality. The base matrix represents neutral urgency (U=1.0, Balanced mentality):
 
-### 7.1 Base Transition Matrix (Neutral Urgency, Balanced Mentality)
+## 7.1 Base Transition Matrix (Neutral Urgency, Balanced Mentality)
 
 | From \ To | Build-Up | Progression | Final Third | Shot | Turnover |
 |-----------|----------|-------------|-------------|------|----------|
@@ -395,7 +397,7 @@ Transition probabilities between possession phases are governed by matrices that
 
 **Reading the Matrix:** From Build-Up, 55% of micro-possession turns remain in Build-Up (circulation), 30% advance to Progression, 5% jump directly to Final Third (long ball), 0% shoot, 10% result in turnover.
 
-### 7.2 Urgency-Modified Transition Matrix (Attacking Overload, U=1.5)
+## 7.2 Urgency-Modified Transition Matrix (Attacking Overload, U=1.5)
 
 | From \ To | Build-Up | Progression | Final Third | Shot | Turnover |
 |-----------|----------|-------------|-------------|------|----------|
@@ -405,7 +407,7 @@ Transition probabilities between possession phases are governed by matrices that
 
 Under attacking overload, teams accelerate through phases: Build-Up circulation drops (0.55→0.40), direct progression rises (0.30→0.45), Final Third shooting probability surges (0.35→0.55). Turnover risk decreases slightly as players take safer options under instruction.
 
-### 7.3 Urgency-Modified Transition Matrix (Park Bus, U=0.5)
+## 7.3 Urgency-Modified Transition Matrix (Park Bus, U=0.5)
 
 | From \ To | Build-Up | Progression | Final Third | Shot | Turnover |
 |-----------|----------|-------------|-------------|------|----------|
@@ -430,3 +432,5 @@ xychart-beta
 The shot probability by phase and mentality graph shows the dramatic tactical shift: Hail Mary teams shoot from Final Third 75% of the time vs. 15% for Park Bus, while Balanced teams sit at 35%.
 
 ---
+
+*Continue to [Page 3: Game-State AI & Biomechanical Stamina Physics](page3_gamestate_stamina.md)*
