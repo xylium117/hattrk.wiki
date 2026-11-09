@@ -1,5 +1,3 @@
-# Statistical Calibration, Anti-Blowout Engine & Matchday Physics
-
 ## 9. Statistical Calibration & Anti-Blowout Engine
 
 ### 9.1 Opta xG Baseline Normalization
