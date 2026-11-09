@@ -1,5 +1,3 @@
-Dynamic Game-State AI & Biomechanical Stamina Physics
-
 ## 7. Dynamic Game-State AI & Mentalities (`gamestate.py`)
 
 ### 7.1 Tactical Urgency Matrix
