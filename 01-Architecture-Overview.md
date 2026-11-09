@@ -1,3 +1,5 @@
+---
+
 **Author**  
 Ayushman Sarkar  
 
@@ -9,7 +11,7 @@ November 2026
 
 ---
 
-## Abstract
+# Abstract
 
 **Hattrk** is a spatial football match simulation engine and probabilistic prediction suite that closes the gap between coarse statistical regression models and heavyweight 3D physics engines. It simulates professional association football through a discrete-space, continuous-time formulation built on three core innovations: an **18-Zone Tactical Pitch Grid** for spatial discretization, a **4-Phase Micro-Possession State Machine** for ball progression dynamics, and a **Biomechanical Stamina Degradation Framework** for athlete fatigue modeling.
 
@@ -21,15 +23,15 @@ Headless execution runs at **~1ms/match** with **<45 MB memory**, enabling large
 
 ---
 
-## Keywords
+# Keywords
 
 Spatial football simulation, discrete-event systems, Monte Carlo ensemble forecasting, expected goals calibration, Bradley-Terry modeling, biomechanical fatigue, tactical AI, sports analytics, probabilistic prediction markets
 
 ---
 
-## 1. Introduction & Problem Statement
+# 1. Introduction & Problem Statement
 
-### 1.1 Context and Motivation
+## 1.1 Context and Motivation
 
 Association football presents a uniquely challenging simulation domain: continuous spatiotemporal dynamics, discrete stochastic events (passes, shots, tackles), 22 heterogeneous agents with role-specific attribute profiles, and a tactical meta-game that evolves continuously across 90+ minutes. Existing approaches bifurcate into two inadequate categories:
 
@@ -37,7 +39,7 @@ Association football presents a uniquely challenging simulation domain: continuo
 
 2. **Physics-Based 3D Engines** (FIFA/EA Sports FC, Football Manager match engine): Simulate continuous kinematics at 60Hz with collision detection, animation blending, and renderer coupling. Computationally prohibitive for ensemble forecasting (seconds per match vs. milliseconds required), opaque parameter spaces, and calibrated to visual plausibility rather than statistical fidelity.
 
-### 1.2 The Hattrk Approach
+## 1.2 The Hattrk Approach
 
 Hattrk occupies the **sweet spot**: a discrete-space, continuous-time formulation that preserves spatial topology and tactical nuance while achieving headless execution speeds suitable for Monte Carlo ensembles. The architecture decomposes the match into six composable layers:
 
@@ -52,7 +54,7 @@ Hattrk occupies the **sweet spot**: a discrete-space, continuous-time formulatio
 
 This layered design enables **modular validation** (each layer tested independently), **deterministic replay** (given fixed seed), and **computational efficiency** (no redundant recalculation across layers).
 
-### 1.3 Contributions
+## 1.3 Contributions
 
 1. **18-Zone Tactical Pitch Grid** (`grid.py`): A hexagonal-adjacency 6x3 discretization supporting passing lane geometry, spatial pressure surfaces, and zone-specific xG calibration derived from Opta event data.
 
@@ -82,9 +84,9 @@ driving five tactical mentalities (Park Bus, Controlled Counter, Balanced, Attac
 
 ---
 
-## 2. System Architecture Overview
+# 2. System Architecture Overview
 
-### 2.1 High-Level Data Flow
+## 2.1 High-Level Data Flow
 
 ```mermaid
 flowchart TD
@@ -144,9 +146,9 @@ flowchart TD
     SpatialGrid -.-> GameStateAI
 ```
 
-### 2.2 Data Flow Detail
+## 2.2 Data Flow Detail
 
-#### 2.2.1 Data Layer (Input)
+### 2.2.1 Data Layer (Input)
 
 - **`elo.py`**: 444-club Elo ratings with home advantage calibrated to **+28 Elo** (not traditional +65). Bradley-Terry win probability:
 
@@ -164,20 +166,20 @@ $$
 - **`tactics.py`**: Formation definitions (4-3-3, 4-2-3-1, 3-5-2, 5-3-2), fluidity parameters, manager profiles with risk tolerance and substitution tendencies.
 - **`clubs.json` / `leagues.json`**: 745 clubs across 65 leagues with tier configs, continental spots, relegation/promotion.
 
-#### 2.2.2 Macro Context (Pre-Match)
+### 2.2.2 Macro Context (Pre-Match)
 
 - **Form parsing** (`elo.py`): 5-match strings (`WWDDL`, `WWWWW`, `LLDDW`) → momentum modifiers with recency weighting.
 - **Absence processing** (`engine.py`): Missing players → squad strength adjustment via attribute replacement.
 - **Tactical matchup** (`tactics.py`): Formation vs. formation fluidity adjustments, manager risk tolerance interaction.
 
-#### 2.2.3 Spatial Grid (Continuous) — `grid.py`
+### 2.2.3 Spatial Grid (Continuous) — `grid.py`
 
 - **18-zone discretization**: 6×3 grid (zones 0–17), hexagonal adjacency for natural passing angles.
 - **Zone coordinates**: $(x, y)$ normalized to pitch dimensions, zone centroids for distance calculations.
 - **Passing lane geometry**: Adjacency matrix weighted by distance, angle, and defender density.
 - **Spatial pressure**: Interception probability as function of defender positioning and passing lane occupancy.
 
-#### 2.2.4 Possession Engine (Per-Action) — `possession.py`
+### 2.2.4 Possession Engine (Per-Action) — `possession.py`
 
 - **4-Phase State Machine**: 
   1. **Build-up** (zones 0–5): Goalkeeper/defender circulation, high press vulnerability
@@ -211,7 +213,7 @@ $$
 \mathrm{pace}_\mathrm{eff} = \mathrm{pace} \times (0.85 + 0.15 \times r_\mathrm{stamina})
 $$
 
-#### 2.2.5 Game-State AI (Dynamic) — `gamestate.py`, `engine.py`
+### 2.2.5 Game-State AI (Dynamic) — `gamestate.py`, `engine.py`
 
 - **Urgency Calculation**:
 
@@ -227,7 +229,7 @@ $$
   - Hail Mary (U ≥ 2.0): All-out attack, GK up for corners
 - **Coach AI** (`engine.py`): 5 substitutions, fortress 5-3-2 when defending lead late, tactical shifts at half-time and 60'/75' marks.
 
-#### 2.2.6 Execution (Output) — `engine.py`, `predictor.py`
+### 2.2.6 Execution (Output) — `engine.py`, `predictor.py`
 
 - **Full Match Simulation**: Event log, player ratings (calibrated 6.0–8.5), team xG, possession %, territorial dominance.
 - **Monte Carlo Ensemble** (`predictor.py`): Headless loop with stdout suppression, 500–1000 iterations, zero disk I/O.
@@ -242,7 +244,7 @@ $$
 
 ---
 
-## 3. Module Responsibilities
+# 3. Module Responsibilities
 
 | File | Primary Responsibility | Key Classes / Functions |
 |------|------------------------|-------------------------|
@@ -260,9 +262,9 @@ $$
 
 ---
 
-## 4. Design Principles
+# 4. Design Principles
 
-### 4.1 Modular Separation
+## 4.1 Modular Separation
 
 Each module has a **single, well-defined responsibility** with minimal coupling:
 
@@ -271,7 +273,7 @@ Each module has a **single, well-defined responsibility** with minimal coupling:
 - Orchestration (`engine.py`, `predictor.py`) composes lower layers without leaking implementation details
 - Dependency direction: Data → Grid → Possession → GameState → Execution (strict DAG)
 
-### 4.2 Deterministic Core
+## 4.2 Deterministic Core
 
 The match engine is **deterministic given the same random seed**:
 
@@ -280,7 +282,7 @@ The match engine is **deterministic given the same random seed**:
 - Enables exact replay, debugging, and statistical validation
 - Monte Carlo ensemble in `predictor.py` seeds each iteration independently
 
-### 4.3 Performance First
+## 4.3 Performance First
 
 - **Headless mode**: ~1ms/match, 1000 sims in ~1.1s
 - **Memory**: < 45 MB (cached Elo, tactical matrices, grid lookups, player database)
@@ -288,7 +290,7 @@ The match engine is **deterministic given the same random seed**:
 - **Lazy-loaded singletons**: Databases instantiated once, cached in memory
 - **Pre-computed lookup tables**: Zone adjacency, passing lanes, xG baselines, tactical friction matrices
 
-### 4.4 Statistical Calibration over Visual Plausibility
+## 4.4 Statistical Calibration over Visual Plausibility
 
 Every parameter is **calibrated to empirical football data** (Opta, Wyscout, public datasets):
 
@@ -298,7 +300,7 @@ Every parameter is **calibrated to empirical football data** (Opta, Wyscout, pub
 - Pass completion rates by zone/distance match top-flight statistics
 - RPS = 0.174 validates full distributional calibration, not just mean outcomes
 
-### 4.5 Extensibility via Configuration
+## 4.5 Extensibility via Configuration
 
 - `variables/settings.txt`: Display speed, venue overrides, extra time/penalties toggles
 - `variables/customteams.txt`: User-created clubs without code changes
@@ -307,7 +309,7 @@ Every parameter is **calibrated to empirical football data** (Opta, Wyscout, pub
 
 ---
 
-## References
+# References
 
 1. Dixon, M. J., & Coles, S. G. (1997). Modelling Association Football Scores and Inefficiencies in the Football Betting Market. *Journal of the Royal Statistical Society*, Series C, 46(2), 265–280.
 
