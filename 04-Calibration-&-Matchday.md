@@ -1,6 +1,6 @@
-## 9. Statistical Calibration & Anti-Blowout Engine
+# 9. Statistical Calibration & Anti-Blowout Engine
 
-### 9.1 Opta xG Baseline Normalization
+## 9.1 Opta xG Baseline Normalization
 
 Prior to calibration, heuristic simulators produced average match $xG \approx 5.54$, more than double real-world benchmarks (2.50–3.20). Hattrk recalibrated all base $xG$ constants to align with official Opta statistical distributions:
 
@@ -29,7 +29,7 @@ xychart-beta
     line "Hattrk" [0.285, 0.218, 0.182, 0.118, 0.087, 0.063, 0.024]
 ```
 
-### 9.2 Defender Shot-Blocking Physics
+## 9.2 Defender Shot-Blocking Physics
 
 Real-world central defenders block **30–35%** of all shot attempts before the ball reaches the frame. An unblocked shot must first pass a defender block roll:
 
@@ -61,7 +61,7 @@ xychart-beta
     line "Block Probability" [17, 20, 25, 30, 35, 38, 38]
 ```
 
-### 9.3 Goalkeeper Resistance Matrix
+## 9.3 Goalkeeper Resistance Matrix
 
 Goalkeepers actively reduce conversion probability via multi-attribute resistance factor:
 
@@ -83,7 +83,7 @@ xychart-beta
     line "Base xG=0.5" [0.537, 0.500, 0.475, 0.460, 0.439]
 ```
 
-### 9.4 Lead Retention & Underdog Low Block Suppression
+## 9.4 Lead Retention & Underdog Low Block Suppression
 
 Dual-sided scoreline suppression eliminates runaway blowouts:
 
@@ -126,9 +126,9 @@ xychart-beta
 
 ---
 
-## 10. Matchday Physics: Set Pieces, Referees, VAR, Weather (`matchday.py`)
+# 10. Matchday Physics: Set Pieces, Referees, VAR, Weather (`matchday.py`)
 
-### 10.1 Choreographed Dead-Ball Routines
+## 10.1 Choreographed Dead-Ball Routines
 
 Four choreographed set-piece routines replace generic aerial rolls:
 
@@ -166,7 +166,7 @@ stateDiagram-v2
     SecondBall --> ShotAttempt: Immediate reaction shot
 ```
 
-### 10.2 Referee Personality Profiles
+## 10.2 Referee Personality Profiles
 
 Every match officiated by authentic referee profile with strictness traits:
 
@@ -197,7 +197,7 @@ xychart-beta
     line "Penalties" [0.18, 0.22, 0.28]
 ```
 
-### 10.3 VAR Review Delays and Disallowed Goals
+## 10.3 VAR Review Delays and Disallowed Goals
 
 - **Review Rate**: 4.8–6.5% of scored goals + contentious penalties
 - **Check Types**: Marginal build-up offsides, lead-up handballs, attacking-phase fouls
@@ -230,7 +230,7 @@ flowchart TD
 - **Subjective Review**: $P(\text{overturn}) \in [0.40, 0.65]$, delay $\approx 120$s
 - **Disallowed Goal Impact**: Stoppage time $+1.2 \sim 1.8$ min, urgency spike $+15\%$ for 5 min
 
-### 10.4 Environmental Pitch Physics
+## 10.4 Environmental Pitch Physics
 
 | Condition | Pass Velocity | Sliding Fouls | GK Spills | Stamina Decay | Long Ball Acc |
 |-----------|---------------|---------------|-----------|---------------|---------------|
@@ -250,7 +250,7 @@ xychart-beta
     line "High Wind" [95, 100, 100, 100, 70]
 ```
 
-### 10.5 Calibrated Realistic Match Ratings
+## 10.5 Calibrated Realistic Match Ratings
 
 Player ratings calibrated against WhoScored / Sofascore / Opta benchmarks:
 
